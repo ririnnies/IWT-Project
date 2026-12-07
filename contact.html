@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Amazing Space and send feedback about the website.">
+  <title>Contact and Feedback &mdash; Amazing Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body class="subpage">
+
+  <nav class="sitenav" aria-label="Main">
+    <a href="index.html">Home</a>
+    <a href="origin.html">Origin of the Universe</a>
+    <a href="solar-system.html">Home and Neighbours</a>
+    <a href="voyages.html">Big Voyages</a>
+    <a href="contact.html" aria-current="page">Contact and Feedback</a>
+  </nav>
+
+  <main>
+    <!-- Shared colour for the small icons (used as url(#iconGrad)) -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <defs>
+        <linearGradient id="iconGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="48" y2="48">
+          <stop offset="0" stop-color="#4df3ff"/>
+          <stop offset="1" stop-color="#b57cff"/>
+        </linearGradient>
+      </defs>
+    </svg>
+
+    <section class="contact-intro">
+      <h1 class="site-title hero-title contact-title">Contact and Feedback</h1>
+      <p class="lead">tell me what you think</p>
+    </section>
+
+    <section class="contact-grid">
+
+      <!-- LEFT: ways to reach me -->
+      <div class="info-col">
+        <article class="info-card">
+          <svg class="mini" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#iconGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="36" height="24" rx="4"/><path d="M8 15 L24 28 L40 15"/></g></svg>
+          <h2>Email</h2>
+          <p><a href="mailto:varinda0508.becse26@gmail.com">varinda0508.becse26@gmail.com</a></p>
+        </article>
+        <article class="info-card">
+          <svg class="mini" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#iconGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 14 L8 24 L18 34"/><path d="M30 14 L40 24 L30 34"/><path d="M27 10 L21 38"/></g></svg>
+          <h2>Source code</h2>
+          <p><a href="https://github.com/ririnnies/IWT-Project" target="_blank" rel="noopener">github.com/ririnnies/IWT-Project</a></p>
+        </article>
+        <article class="info-card">
+          <svg class="mini" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke="url(#iconGrad)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 22 V33"/><circle cx="24" cy="15.5" r="1.2" fill="url(#iconGrad)"/></g></svg>
+          <h2>About this site</h2>
+          <p>Amazing Space is a student project built with plain HTML and CSS. The facts come from NASA Science. If you spot a mistake, please tell me.</p>
+        </article>
+      </div>
+
+      <!-- RIGHT: the feedback form (mailto: opens the visitor's email app) -->
+      <form class="feedback" action="mailto:varinda0508.becse26@gmail.com?subject=Amazing%20Space%20feedback" method="post" enctype="text/plain">
+        <h2>Send a message</h2>
+
+        <label for="name">Your name</label>
+        <input id="name" name="Name" type="text" placeholder="e.g. Alex" autocomplete="name" required>
+
+        <label for="email">Your email</label>
+        <input id="email" name="Email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+        <label for="topic">What is it about?</label>
+        <select id="topic" name="Topic">
+          <option>Feedback</option>
+          <option>A question</option>
+          <option>A mistake I found</option>
+          <option>A suggestion</option>
+        </select>
+
+        <fieldset class="rating">
+          <legend>How do you like the site?</legend>
+          <div class="stars">
+          <input type="radio" id="star5" name="Rating" value="5"><label for="star5" title="5 out of 5"><span class="sr-only">5 out of 5</span>&#9733;</label>
+          <input type="radio" id="star4" name="Rating" value="4"><label for="star4" title="4 out of 5"><span class="sr-only">4 out of 5</span>&#9733;</label>
+          <input type="radio" id="star3" name="Rating" value="3"><label for="star3" title="3 out of 5"><span class="sr-only">3 out of 5</span>&#9733;</label>
+          <input type="radio" id="star2" name="Rating" value="2"><label for="star2" title="2 out of 5"><span class="sr-only">2 out of 5</span>&#9733;</label>
+          <input type="radio" id="star1" name="Rating" value="1"><label for="star1" title="1 out of 5"><span class="sr-only">1 out of 5</span>&#9733;</label>
+          </div>
+        </fieldset>
+
+        <label for="message">Your message</label>
+        <textarea id="message" name="Message" rows="6" placeholder="Write your message here..." required></textarea>
+
+        <button type="submit" class="btn">Send message</button>
+        <p class="hint">Sending opens your email app with the message ready to go.</p>
+      </form>
+
+    </section>
+
+    <nav class="pager">
+      <a href="voyages.html">&larr; Big Voyages</a>
+      <a href="index.html">Back to Home &rarr;</a>
+    </nav>
+  </main>
+
+</body>
+</html>
