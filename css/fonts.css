@@ -1,0 +1,4 @@
+/* Fonts that live inside the project (see fonts/README.txt) */
+@font-face { font-family: "Libre Baskerville"; src: url("../fonts/LibreBaskerville-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tektur"; src: url("../fonts/Tektur-Regular.woff") format("woff"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Tektur"; src: url("../fonts/Tektur-Medium.woff") format("woff"); font-weight: 500 800; font-style: normal; font-display: swap; }

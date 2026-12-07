@@ -1,0 +1,71 @@
+/* Page-specific styles for origin.html (shared look lives in base.css) */
+/* ---------- Hero ---------- */
+.hero { position: relative; min-height: 86vh; display: grid; place-items: center; text-align: center; padding: 2rem 1.5rem 5rem; overflow: hidden; }
+.hero-text { position: relative; z-index: 2; }
+
+
+.bang { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+.bang span { position: absolute; border-radius: 50%; }
+.core {
+  width: min(52vw, 420px); aspect-ratio: 1;
+  background: radial-gradient(circle, #fff 0, #ffe7a8 12%, #ff9a3c 30%, rgba(255, 80, 0, 0.35) 52%, transparent 70%);
+  animation: flash 5s ease-in-out infinite;
+}
+.ring {
+  width: min(92vw, 900px); aspect-ratio: 1; opacity: 0;
+  border: 1px solid rgba(181, 124, 255, 0.6);
+  box-shadow: 0 0 30px rgba(77, 243, 255, 0.25), inset 0 0 30px rgba(181, 124, 255, 0.2);
+  animation: expand 12s ease-out infinite;
+}
+.r2 { animation-delay: 3s; } .r3 { animation-delay: 6s; } .r4 { animation-delay: 9s; }
+@keyframes expand {
+  0%   { transform: scale(0.05); opacity: 0.9; border-color: rgba(255, 190, 90, 0.9); }
+  100% { transform: scale(1.5);  opacity: 0; }
+}
+@keyframes flash {
+  0%, 100% { transform: scale(0.9);  opacity: 0.85; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+
+.scroll { position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%); z-index: 2; text-align: center; }
+.scroll::after { content: ""; display: block; width: 9px; height: 9px; margin: 0.7rem auto 0; border-right: 2px solid #e6e9f0; border-bottom: 2px solid #e6e9f0; transform: rotate(45deg); animation: bob 1.8s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(6px) rotate(45deg); } }
+
+/* ---------- Timeline ---------- */
+.caption { text-align: center; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.65; margin: 2rem 0 2.5rem; }
+.timeline { position: relative; list-style: none; max-width: 1000px; margin: 0 auto; padding: 0 1.5rem 2rem; }
+.timeline::before {            /* the arrow of time: hot orange -> cyan -> violet -> silver */
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; transform: translateX(-50%);
+  background: linear-gradient(180deg, #ffb347, #4df3ff 35%, #b57cff 70%, #dfe3ec);
+  box-shadow: 0 0 14px rgba(77, 243, 255, 0.5);
+}
+.event {
+  position: relative; width: calc(50% - 3rem); margin-bottom: 3rem; padding: 1.6rem 1.8rem; border-radius: 18px;
+  background: rgba(10, 12, 30, 0.6); border: 1px solid rgba(77, 243, 255, 0.25); backdrop-filter: blur(6px);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+.event:nth-child(even) { margin-left: auto; }
+.event::before {               /* the glowing dot on the line */
+  content: ""; position: absolute; top: 1.9rem; width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 10px 3px rgba(77, 243, 255, 0.8);
+}
+.event:nth-child(odd)::before  { right: calc(-3rem - 7px); }
+.event:nth-child(even)::before { left:  calc(-3rem - 7px); }
+.event:hover { transform: scale(1.04); border-color: rgba(181, 124, 255, 0.8); box-shadow: 0 0 30px rgba(77, 243, 255, 0.2), 0 0 60px rgba(181, 124, 255, 0.15); z-index: 2; }
+.event time { display: block; font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; color: #4df3ff; text-shadow: 0 0 10px rgba(77, 243, 255, 0.6); margin-bottom: 0.6rem; }
+.event h2 { font-size: 1.1rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.7rem; }
+.event p { opacity: 0.78; font-size: 0.95rem; line-height: 1.7; font-family: system-ui, "Segoe UI", sans-serif; }
+
+/* ---------- Small screens: line moves to the left edge ---------- */
+@media (max-width: 800px) {
+  .timeline { padding-left: 3rem; padding-right: 1rem; }
+  .timeline::before { left: 1.25rem; }
+  .event { width: 100%; }
+  .event:nth-child(even) { margin-left: 0; }
+  .event:nth-child(odd)::before, .event:nth-child(even)::before { left: calc(-1.75rem - 7px); right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .core, .ring, .scroll::after { animation: none; }
+  .ring { opacity: 0.35; }
+  .event { transition: none; }
+}

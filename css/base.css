@@ -1,0 +1,437 @@
+/* base.css: look shared by every page (colours, stars, silver title, navigation, pager) */
+/* ---------- Colour tokens ---------- */
+:root {
+  --u: clamp(5px, 0.62vw, 12px);   /* size unit for the solar row */
+  --void: #000;
+  --cyan: #4df3ff;
+  --violet: #b57cff;
+  --text: #e8ecff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  color: var(--text);
+  font-family: "Orbitron", "Tektur", "Segoe UI", system-ui, sans-serif;
+  background: #000;
+}
+
+/* ---------- Star field ----------
+   Each star is one box-shadow on a tiny dot, positioned in vw/vh so the
+   scatter spreads across any screen size. Two layers = two star sizes. */
+body::before, body::after {
+  content: "";
+  position: fixed;
+  top: 0; left: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+}
+body::before {            /* many tiny, faint stars */
+  width: 1px; height: 1px;
+  opacity: 0.75;
+  box-shadow:
+    32.4vw 15.1vh #fff,
+    7.2vw 53.6vh #dbe6ff,
+    58.3vw 91.0vh #fff,
+    3.7vw 43.4vh #fff,
+    24.1vw 55.1vh #fff,
+    82.7vw 12.4vh #fff,
+    63.1vw 58.3vh #fff,
+    57.7vw 39.7vh #fff,
+    4.7vw 85.8vh #dbe6ff,
+    41.9vw 54.1vh #dbe6ff,
+    56.0vw 68.2vh #fff,
+    58.2vw 63.9vh #dbe6ff,
+    9.7vw 71.2vh #fff,
+    61.9vw 49.6vh #fff4de,
+    77.7vw 46.6vh #fff4de,
+    36.2vw 24.8vh #fff,
+    69.9vw 24.4vh #dbe6ff,
+    52.5vw 87.5vh #fff4de,
+    28.8vw 98.0vh #fff,
+    51.2vw 16.5vh #dbe6ff,
+    15.2vw 48.9vh #fff,
+    96.2vw 7.8vh #dbe6ff,
+    34.0vw 35.0vh #fff4de,
+    58.0vw 45.6vh #fff,
+    94.5vw 47.4vh #fff,
+    6.1vw 70.1vh #fff4de,
+    28.5vw 38.6vh #dbe6ff,
+    2.3vw 46.2vh #fff,
+    61.1vw 49.4vh #fff,
+    76.8vw 12.9vh #fff,
+    39.8vw 91.7vh #fff4de,
+    8.1vw 44.9vh #dbe6ff,
+    88.3vw 81.9vh #dbe6ff,
+    70.6vw 98.6vh #fff4de,
+    95.8vw 15.1vh #fff,
+    15.1vw 65.9vh #fff,
+    48.5vw 58.9vh #dbe6ff,
+    28.2vw 14.6vh #dbe6ff,
+    61.0vw 31.9vh #fff,
+    69.0vw 51.5vh #fff,
+    45.7vw 87.1vh #fff4de,
+    39.8vw 39.4vh #fff4de,
+    63.4vw 6.2vh #fff,
+    98.5vw 44.1vh #fff,
+    34.0vw 5.3vh #fff,
+    56.7vw 53.7vh #dbe6ff,
+    61.4vw 7.0vh #fff,
+    61.4vw 14.9vh #dbe6ff,
+    95.5vw 60.2vh #fff4de,
+    12.3vw 84.9vh #fff4de,
+    48.0vw 31.2vh #fff,
+    10.2vw 34.3vh #dbe6ff,
+    47.9vw 69.2vh #fff,
+    20.5vw 95.2vh #dbe6ff,
+    14.7vw 54.3vh #fff,
+    75.8vw 29.8vh #fff,
+    69.6vw 26.1vh #dbe6ff,
+    90.8vw 35.6vh #fff,
+    53.3vw 77.9vh #dbe6ff,
+    63.6vw 61.3vh #fff,
+    80.6vw 81.8vh #fff,
+    20.0vw 49.3vh #fff,
+    99.0vw 79.0vh #fff4de,
+    25.9vw 69.3vh #dbe6ff,
+    44.7vw 93.7vh #dbe6ff,
+    95.5vw 36.5vh #fff,
+    10.2vw 47.0vh #dbe6ff,
+    20.4vw 62.4vh #fff,
+    47.9vw 65.3vh #fff,
+    83.5vw 12.0vh #fff4de,
+    78.2vw 75.0vh #fff4de,
+    88.9vw 43.4vh #dbe6ff,
+    8.7vw 94.6vh #fff4de,
+    46.3vw 74.3vh #fff,
+    72.5vw 17.0vh #fff,
+    2.8vw 59.1vh #fff4de,
+    80.7vw 14.6vh #fff4de,
+    65.7vw 35.0vh #fff,
+    2.1vw 79.9vh #fff,
+    52.7vw 93.4vh #fff4de,
+    98.7vw 19.5vh #fff,
+    2.8vw 21.3vh #fff,
+    76.4vw 32.6vh #fff4de,
+    83.4vw 6.1vh #dbe6ff,
+    89.8vw 66.2vh #fff4de,
+    82.7vw 87.8vh #fff,
+    53.2vw 52.4vh #fff,
+    87.3vw 77.7vh #fff,
+    77.6vw 15.0vh #fff,
+    47.3vw 72.5vh #fff,
+    32.6vw 51.8vh #fff4de,
+    78.4vw 10.6vh #fff,
+    24.8vw 27.7vh #fff,
+    50.8vw 56.2vh #fff,
+    44.3vw 61.3vh #fff,
+    69.3vw 45.2vh #fff4de,
+    50.8vw 24.8vh #dbe6ff,
+    92.3vw 89.3vh #fff,
+    84.0vw 13.7vh #fff,
+    39.2vw 31.6vh #fff,
+    42.8vw 21.3vh #dbe6ff,
+    78.4vw 89.7vh #fff,
+    94.0vw 64.3vh #dbe6ff,
+    14.3vw 88.3vh #fff4de,
+    22.0vw 95.3vh #fff4de,
+    88.5vw 16.3vh #fff,
+    16.1vw 43.2vh #fff4de,
+    33.9vw 19.6vh #dbe6ff,
+    9.2vw 36.6vh #dbe6ff,
+    55.4vw 44.0vh #fff,
+    38.4vw 51.7vh #dbe6ff,
+    51.2vw 6.4vh #fff,
+    97.2vw 10.5vh #dbe6ff,
+    27.2vw 90.6vh #fff,
+    27.0vw 13.0vh #fff4de,
+    85.0vw 67.6vh #dbe6ff,
+    40.6vw 53.7vh #fff4de,
+    70.0vw 8.9vh #fff,
+    80.0vw 18.3vh #fff,
+    26.9vw 1.7vh #fff,
+    80.2vw 8.4vh #fff,
+    6.7vw 86.3vh #fff4de,
+    1.2vw 99.4vh #fff4de,
+    92.7vw 26.8vh #fff,
+    4.3vw 71.0vh #fff,
+    96.9vw 26.2vh #fff,
+    20.2vw 31.2vh #dbe6ff,
+    53.1vw 20.6vh #fff4de,
+    50.0vw 17.8vh #dbe6ff,
+    80.4vw 99.4vh #fff,
+    1.5vw 73.3vh #fff,
+    51.4vw 24.6vh #fff4de,
+    10.6vw 81.9vh #fff4de,
+    65.7vw 54.6vh #fff4de,
+    97.0vw 30.8vh #fff,
+    98.2vw 34.3vh #fff,
+    40.5vw 34.8vh #fff,
+    83.7vw 1.4vh #dbe6ff,
+    43.1vw 5.5vh #fff4de,
+    87.1vw 67.1vh #dbe6ff,
+    59.9vw 69.3vh #fff,
+    45.9vw 15.8vh #fff4de,
+    0.4vw 36.4vh #dbe6ff,
+    97.3vw 54.7vh #fff,
+    3.4vw 88.2vh #fff,
+    35.7vw 0.1vh #fff4de,
+    8.4vw 27.9vh #fff,
+    24.8vw 77.6vh #fff,
+    26.4vw 9.0vh #fff4de,
+    58.7vw 39.4vh #dbe6ff,
+    30.4vw 23.3vh #fff,
+    65.8vw 71.6vh #fff4de,
+    76.4vw 72.1vh #fff4de,
+    14.9vw 72.4vh #fff,
+    4.4vw 83.5vh #fff4de,
+    73.4vw 81.2vh #fff,
+    91.0vw 75.3vh #fff,
+    82.6vw 58.4vh #fff,
+    8.5vw 4.2vh #dbe6ff,
+    96.0vw 37.7vh #fff4de,
+    55.9vw 62.8vh #fff,
+    48.9vw 0.3vh #fff,
+    74.8vw 50.3vh #fff,
+    65.9vw 6.6vh #fff4de,
+    25.2vw 7.4vh #dbe6ff,
+    23.5vw 75.6vh #fff,
+    74.0vw 97.6vh #fff4de,
+    84.6vw 7.7vh #dbe6ff,
+    76.7vw 61.7vh #fff,
+    7.7vw 14.7vh #dbe6ff,
+    65.2vw 69.3vh #fff,
+    1.2vw 6.1vh #dbe6ff,
+    97.3vw 10.0vh #fff,
+    67.6vw 29.1vh #dbe6ff,
+    46.5vw 46.6vh #fff,
+    99.3vw 54.9vh #dbe6ff,
+    97.8vw 93.6vh #fff,
+    29.0vw 7.6vh #fff4de,
+    99.4vw 38.7vh #fff,
+    7.5vw 9.0vh #dbe6ff,
+    95.3vw 13.3vh #dbe6ff,
+    88.7vw 70.3vh #fff,
+    49.8vw 87.6vh #fff4de,
+    2.5vw 0.4vh #fff4de,
+    68.2vw 40.5vh #fff,
+    41.6vw 37.6vh #fff,
+    84.0vw 0.2vh #dbe6ff,
+    83.9vw 12.0vh #fff,
+    71.3vw 90.2vh #dbe6ff,
+    25.3vw 6.5vh #fff4de,
+    99.9vw 58.9vh #dbe6ff,
+    92.5vw 75.6vh #fff,
+    28.1vw 5.2vh #dbe6ff,
+    63.5vw 14.9vh #dbe6ff,
+    43.6vw 31.6vh #dbe6ff,
+    78.5vw 42.8vh #fff,
+    81.2vw 63.1vh #fff,
+    72.0vw 4.9vh #fff4de,
+    45.1vw 75.3vh #dbe6ff,
+    48.6vw 91.2vh #fff,
+    17.1vw 41.5vh #dbe6ff,
+    29.8vw 73.9vh #dbe6ff,
+    40.6vw 23.9vh #fff4de,
+    55.7vw 39.4vh #fff,
+    64.3vw 7.5vh #fff4de,
+    55.0vw 45.3vh #dbe6ff,
+    99.6vw 45.0vh #fff,
+    54.8vw 24.4vh #fff,
+    34.2vw 9.1vh #fff,
+    36.8vw 80.9vh #fff,
+    88.7vw 75.0vh #fff4de,
+    38.3vw 74.6vh #fff,
+    37.7vw 33.8vh #fff,
+    49.8vw 57.4vh #dbe6ff,
+    12.6vw 50.3vh #fff,
+    9.3vw 89.7vh #fff4de,
+    40.0vw 44.6vh #dbe6ff,
+    84.9vw 87.3vh #fff,
+    12.7vw 42.5vh #fff4de,
+    96.8vw 49.0vh #fff,
+    39.2vw 92.7vh #fff4de,
+    97.2vw 24.8vh #fff,
+    22.4vw 15.2vh #fff,
+    94.1vw 72.2vh #fff4de,
+    8.5vw 77.7vh #fff,
+    78.2vw 23.3vh #fff,
+    64.6vw 30.4vh #fff,
+    62.6vw 52.8vh #fff4de,
+    69.9vw 11.2vh #fff,
+    30.0vw 94.4vh #fff,
+    38.8vw 22.4vh #fff,
+    1.0vw 30.2vh #fff4de,
+    27.9vw 31.6vh #fff,
+    47.5vw 23.5vh #fff,
+    2.9vw 41.2vh #dbe6ff,
+    5.5vw 19.4vh #fff4de,
+    8.1vw 22.8vh #fff4de,
+    92.5vw 22.7vh #fff,
+    69.6vw 71.8vh #dbe6ff,
+    68.3vw 19.8vh #dbe6ff,
+    73.9vw 50.5vh #fff,
+    49.6vw 20.0vh #fff,
+    23.1vw 22.1vh #dbe6ff,
+    10.9vw 62.4vh #fff,
+    89.6vw 48.5vh #fff,
+    94.9vw 14.6vh #fff4de,
+    5.4vw 2.4vh #fff,
+    41.5vw 71.0vh #fff,
+    39.3vw 89.8vh #dbe6ff,
+    73.3vw 99.8vh #fff,
+    32.9vw 18.6vh #fff4de,
+    3.2vw 66.4vh #fff4de,
+    83.9vw 98.5vh #fff4de,
+    16.9vw 0.3vh #dbe6ff,
+    8.1vw 42.0vh #fff,
+    56.1vw 75.9vh #fff4de,
+    35.7vw 82.2vh #fff4de,
+    8.8vw 70.5vh #fff,
+    37.3vw 92.0vh #fff,
+    32.3vw 73.7vh #fff4de;
+}
+body::after {             /* fewer, slightly bigger stars that twinkle */
+  width: 2px; height: 2px;
+  box-shadow:
+    3.0vw 41.1vh #ffd9a8,
+    76.7vw 4.1vh #fff,
+    46.4vw 80.3vh #fff,
+    25.7vw 74.7vh #bcd4ff,
+    33.9vw 27.2vh #bcd4ff,
+    4.4vw 74.6vh #ffd9a8,
+    31.6vw 27.6vh #fff,
+    72.2vw 59.6vh #ffd9a8,
+    94.6vw 6.5vh #fff,
+    10.7vw 71.6vh #fff4de,
+    95.4vw 38.7vh #dbe6ff,
+    91.4vw 81.5vh #fff,
+    92.8vw 18.3vh #ffd9a8,
+    30.3vw 69.2vh #fff,
+    60.7vw 32.8vh #dbe6ff,
+    46.1vw 78.4vh #bcd4ff,
+    7.9vw 19.7vh #fff,
+    24.7vw 6.5vh #fff,
+    48.2vw 54.5vh #fff,
+    98.0vw 88.3vh #fff,
+    26.5vw 8.4vh #fff,
+    42.1vw 98.8vh #fff4de,
+    17.3vw 13.3vh #fff4de,
+    62.0vw 67.4vh #ffd9a8,
+    53.9vw 77.4vh #fff,
+    78.0vw 29.4vh #dbe6ff,
+    56.7vw 37.3vh #ffd9a8,
+    26.0vw 43.9vh #fff,
+    24.5vw 15.3vh #bcd4ff,
+    18.8vw 6.5vh #dbe6ff,
+    99.2vw 50.7vh #fff,
+    65.0vw 10.1vh #fff4de,
+    99.1vw 10.2vh #fff4de,
+    88.3vw 23.1vh #fff4de,
+    91.4vw 4.0vh #dbe6ff,
+    23.3vw 5.0vh #bcd4ff,
+    97.3vw 58.3vh #fff,
+    37.2vw 86.6vh #fff4de,
+    60.3vw 77.5vh #ffd9a8,
+    94.6vw 10.6vh #bcd4ff,
+    71.0vw 35.0vh #fff,
+    36.9vw 14.1vh #fff,
+    100.0vw 3.8vh #ffd9a8,
+    65.2vw 20.3vh #fff,
+    81.9vw 40.9vh #dbe6ff,
+    18.5vw 31.2vh #fff,
+    3.1vw 49.6vh #fff4de,
+    6.3vw 10.1vh #fff4de,
+    66.4vw 15.5vh #bcd4ff,
+    9.1vw 16.4vh #ffd9a8,
+    27.1vw 98.8vh #ffd9a8,
+    30.8vw 95.3vh #dbe6ff,
+    74.5vw 88.4vh #fff4de,
+    41.6vw 86.4vh #dbe6ff,
+    64.4vw 39.1vh #fff4de,
+    20.4vw 0.6vh #fff,
+    42.4vw 82.0vh #fff4de,
+    57.8vw 36.5vh #fff,
+    13.0vw 5.2vh #fff,
+    64.1vw 91.0vh #fff,
+    57.3vw 92.7vh #ffd9a8,
+    50.4vw 14.6vh #dbe6ff,
+    16.2vw 17.2vh #fff,
+    10.9vw 49.1vh #fff,
+    30.2vw 83.7vh #fff,
+    97.6vw 48.3vh #fff,
+    60.8vw 63.6vh #fff,
+    90.4vw 62.0vh #fff,
+    64.0vw 85.7vh #bcd4ff,
+    40.4vw 84.6vh #fff4de;
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: 0.45; }
+  to   { opacity: 1; }
+}
+
+/* ---------- Title (right) ---------- */
+.site-title {
+  font-family: "Libre Baskerville", "Baskerville", "Baskerville Old Face", Georgia, serif;
+  font-size: clamp(1.3rem, 2.6vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: right;
+  white-space: nowrap;
+  /* brushed silver: dark and bright bands, like light sliding over metal */
+  background: linear-gradient(100deg,
+    #8c919c, #eef1f6, #ffffff, #b4b9c4, #7a808c, #e2e6ee, #ffffff, #8c919c);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* thin silver outline makes the letters look heavier than the font's bold */
+  -webkit-text-stroke: 1.2px #dfe3ec;
+  filter: drop-shadow(0 0 12px rgba(200, 215, 255, 0.35));
+  animation: sheen-shift 8s linear infinite;
+}
+
+/* moves the gradient exactly one tile width, so the loop is seamless */
+@keyframes sheen-shift {
+  from { background-position: 0% 0; }
+  to   { background-position: 166.667% 0; }
+}
+
+/* ---------- Main navigation (same on every page) ---------- */
+.sitenav {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 2.2rem;
+  padding: 1rem 1.25rem 1.1rem;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+  backdrop-filter: blur(4px);
+}
+.sitenav a {
+  color: #e6e9f0; text-decoration: none; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+  padding: 0.45rem 0; border-bottom: 2px solid transparent; transition: text-shadow 0.3s ease, border-color 0.3s ease;
+}
+.sitenav a:hover, .sitenav a:focus-visible { text-shadow: 0 0 8px rgba(220, 230, 255, 0.95), 0 0 22px rgba(190, 205, 255, 0.6); outline: none; }
+.sitenav a[aria-current="page"] { border-image: linear-gradient(90deg, #4df3ff, #b57cff) 1; text-shadow: 0 0 10px rgba(220, 230, 255, 0.8); }
+.scroll { color: #e6e9f0; text-decoration: none; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; }
+html { scroll-behavior: smooth; }
+.subpage main { padding: 0; }
+@media (max-width: 800px) { .sitenav { gap: 0.1rem 1.2rem; padding: 0.8rem 0.8rem 0.9rem; } .sitenav a { font-size: 0.64rem; letter-spacing: 0.14em; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .site-title { animation: none; } body::after { animation: none; } }
+
+/* ---------- Page title (silver) + subtitle ---------- */
+.hero-title { white-space: normal; text-align: center; font-size: clamp(2.2rem, 6.5vw, 4.8rem); line-height: 1.15; }
+.lead { margin-top: 1.4rem; font-family: "Libre Baskerville", Georgia, serif; font-style: italic; font-size: clamp(1rem, 2vw, 1.35rem); color: #d5dae6; text-shadow: 0 0 14px rgba(0, 0, 0, 0.9); text-align: center; }
+
+/* ---------- Pager ---------- */
+.pager { display: flex; justify-content: space-between; max-width: 1000px; margin: 1rem auto 0; padding: 2rem 2.5rem 3.5rem; }
+
+@media (max-width: 800px) {
+  .pager { flex-direction: column; gap: 1.2rem; align-items: center; padding: 1.5rem 1rem 3rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+.pager a { color: #e6e9f0; text-decoration: none; font-size: 0.75rem; letter-spacing: 0.25em; text-transform: uppercase; transition: text-shadow 0.3s ease; }
+.pager a:hover, .pager a:focus-visible, .scroll:hover { text-shadow: 0 0 8px rgba(220, 230, 255, 0.95), 0 0 22px rgba(190, 205, 255, 0.6); }

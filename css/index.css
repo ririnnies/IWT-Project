@@ -1,0 +1,166 @@
+/* index.css: home page only (header with the planets, and the three cards) */
+/* ---------- Header ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.75rem 2.5rem;
+}
+
+/* ---------- Sun + planets (left) ---------- */
+.solar-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 1.6);
+}
+
+/* the orbital line the bodies sit on */
+.solar-row::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: 50%;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 190, 70, 0.6), rgba(77, 243, 255, 0.15));
+  z-index: 0;
+}
+
+/* Every body is a real photo (transparent PNG/WebP). Heights are scaled
+   roughly by planet size; width follows automatically. */
+.solar-row a { position: relative; z-index: 1; display: block; flex: none; border-radius: 50%; }
+.solar-row a:focus-visible { outline: 2px solid #4df3ff; outline-offset: 6px; }
+
+.body {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: auto;
+  display: block;
+}
+
+.sun     { height: calc(var(--u) * 13);  border-radius: 50%; animation: sun-pulse 4s ease-in-out infinite; }
+.mercury { height: calc(var(--u) * 2.2); filter: drop-shadow(0 0 6px rgba(190, 180, 170, 0.6)); }
+.venus   { height: calc(var(--u) * 3.6); filter: drop-shadow(0 0 9px rgba(240, 170, 90, 0.7)); }
+.earth   { height: calc(var(--u) * 4);   filter: drop-shadow(0 0 11px rgba(90, 170, 255, 0.85)); }
+.mars    { height: calc(var(--u) * 2.8); filter: drop-shadow(0 0 8px rgba(230, 100, 60, 0.7)); }
+.jupiter { height: calc(var(--u) * 8);   filter: drop-shadow(0 0 12px rgba(230, 180, 130, 0.5)); }
+.saturn  { width:  calc(var(--u) * 15);  height: auto; filter: drop-shadow(0 0 12px rgba(235, 215, 150, 0.45)); }
+.uranus  { height: calc(var(--u) * 4.8); filter: drop-shadow(0 0 11px rgba(140, 230, 240, 0.65)); }
+.neptune { height: calc(var(--u) * 4.8); filter: drop-shadow(0 0 11px rgba(70, 110, 240, 0.85)); }
+
+/* hover: a gentle lift so you can tell each one is interactive */
+.body:not(.sun) { transition: transform 0.25s ease; }
+.body:not(.sun):hover { transform: scale(1.35); }
+
+@keyframes sun-pulse {
+  0%, 100% { filter: drop-shadow(0 0 22px rgba(255, 150, 20, 0.85)) drop-shadow(0 0 70px rgba(255, 90, 0, 0.5)); }
+  50%      { filter: drop-shadow(0 0 34px rgba(255, 170, 40, 1))    drop-shadow(0 0 100px rgba(255, 90, 0, 0.65)); }
+}
+
+/* ---------- Cards ---------- */
+main { padding: 4rem 2.5rem 5rem; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.5rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  border-radius: 20px;
+  background: rgba(10, 12, 30, 0.6);
+  border: 1px solid rgba(77, 243, 255, 0.25);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 0 0 rgba(77, 243, 255, 0);
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+              box-shadow 0.35s ease, border-color 0.35s ease;
+  cursor: pointer;
+}
+
+/* grow on hover (and when tabbed to with the keyboard) */
+.card:hover,
+.card:focus-visible {
+  transform: scale(1.1);
+  border-color: rgba(181, 124, 255, 0.8);
+  box-shadow: 0 0 30px rgba(77, 243, 255, 0.25), 0 0 60px rgba(181, 124, 255, 0.2);
+  outline: none;
+  position: relative;
+  z-index: 2;
+}
+
+.icon {
+  width: 104px;
+  height: 104px;
+  margin-bottom: 1.5rem;
+  filter: drop-shadow(0 0 6px rgba(77, 243, 255, 0.35));
+  transition: filter 0.35s ease, transform 0.6s ease;
+}
+.card:hover .icon,
+.card:focus-visible .icon {
+  filter: drop-shadow(0 0 12px rgba(77, 243, 255, 0.8));
+  transform: rotate(8deg);
+}
+
+.card h2 { font-size: 1.15rem; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.6rem; }
+.card p  { opacity: 0.7; font-size: 0.9rem; line-height: 1.6; font-family: system-ui, "Segoe UI", sans-serif; }
+
+/* "click to explore" hint: invisible until the card is hovered or focused */
+.explore {
+  display: block;
+  margin-top: 1.4rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: #e6e9f0;
+  text-shadow: 0 0 6px rgba(220, 230, 255, 0.9), 0 0 16px rgba(190, 205, 255, 0.6);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.card:hover .explore,
+.card:focus-visible .explore {
+  opacity: 1;
+  transform: translateY(0);
+  animation: explore-glow 2.4s ease-in-out infinite;
+}
+@keyframes explore-glow {
+  0%, 100% { text-shadow: 0 0 5px rgba(220, 230, 255, 0.8), 0 0 12px rgba(190, 205, 255, 0.45); }
+  50%      { text-shadow: 0 0 9px rgba(255, 255, 255, 1),   0 0 24px rgba(190, 205, 255, 0.85); }
+}
+
+/* touch screens have no hover, so show the hint all the time there */
+@media (hover: none) {
+  .explore { opacity: 0.85; transform: none; }
+}
+
+@media (max-width: 800px) {
+  main { padding: 2.5rem 1.25rem 4rem; }
+  .cards { grid-template-columns: 1fr; gap: 1.75rem; max-width: 420px; }
+}
+
+/* ---------- Small screens: stack the header ---------- */
+@media (max-width: 800px) {
+  :root { --u: calc((100vw - 2.5rem) / 72); }
+  .site-header {
+    flex-direction: column;
+    padding: 1.25rem 1rem;
+  }
+  
+  .site-title { text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun { animation: none; }
+  .site-title { animation: none; }
+  body::after { animation: none; }
+  .card, .icon, .explore { transition: none; }
+  .card:hover .explore { animation: none; }
+}

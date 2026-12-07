@@ -1,0 +1,81 @@
+/* Page-specific styles for solar-system.html */
+.intro { padding: 1rem 1.5rem 2rem; }
+
+/* ---------- Elliptical orbit diagram ---------- */
+.orbits { display: block; width: 100%; max-width: 1100px; margin: 1.5rem auto 0; overflow: visible; }
+.rings ellipse { stroke: rgba(220, 228, 255, 0.22); stroke-width: 1; }
+
+/* ---------- Vertical list of photos ---------- */
+.planets { max-width: 1120px; margin: 0 auto; padding: 3rem 1.5rem 3rem; display: flex; flex-direction: column; gap: 5rem; }
+.planet { display: flex; align-items: center; gap: 3.5rem; }
+.planet:nth-child(even) { flex-direction: row-reverse; }
+.planet figure { flex: 0 0 min(38%, 380px); display: grid; place-items: center; }
+.planet img {
+  width: 100%; max-width: 360px; height: auto;
+  filter: drop-shadow(0 0 30px rgba(var(--glow), 0.55));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.planet#saturn img { max-width: 440px; }
+.planet:hover img { transform: scale(1.07); }
+
+.info { flex: 1; }
+.planet:nth-child(even) .info { text-align: right; }
+.planet-name {
+  font-family: "Libre Baskerville", Georgia, serif; font-weight: 700; font-size: clamp(1.8rem, 4vw, 2.8rem);
+  letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0.8rem;
+  background: linear-gradient(100deg, #8c919c, #eef1f6, #ffffff, #b4b9c4, #8c919c);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-text-stroke: 1px #dfe3ec; filter: drop-shadow(0 0 10px rgba(200, 215, 255, 0.3));
+}
+.desc { margin-top: 1.4rem; opacity: 0.5; font-family: system-ui, "Segoe UI", sans-serif; letter-spacing: 0.05em; }
+
+/* ---------- Facts + size comparison ---------- */
+.details { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; text-align: left; }
+.planet:nth-child(even) .details { flex-direction: row-reverse; justify-content: flex-start; }
+.facts { flex: 1 1 250px; margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.7rem 1.2rem; font-family: system-ui, "Segoe UI", sans-serif; }
+.facts dt { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; padding-top: 0.2rem; }
+.facts dd { margin: 0; font-size: 0.97rem; line-height: 1.45; }
+.facts abbr { text-decoration: underline dotted; cursor: help; }
+
+.size-box {
+  flex: 0 0 210px; padding: 0.9rem 0.8rem 1.1rem; text-align: center; border-radius: 16px;
+  background: rgba(10, 12, 30, 0.6); border: 1px solid rgba(77, 243, 255, 0.25); backdrop-filter: blur(6px);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.planet:hover .size-box { border-color: rgba(181, 124, 255, 0.7); box-shadow: 0 0 24px rgba(77, 243, 255, 0.18); }
+.size-box svg { display: block; width: 100%; height: auto; }
+.size-box text { fill: #c9cfdd; font-size: 10px; letter-spacing: 0.06em; font-family: system-ui, sans-serif; }
+.size-box .base { stroke: rgba(220, 228, 255, 0.3); stroke-width: 1; stroke-dasharray: 2 3; }
+.ratio { display: block; margin-top: 0.4rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #4df3ff; text-shadow: 0 0 10px rgba(77, 243, 255, 0.6); }
+
+@media (max-width: 800px) {
+  .planets { gap: 3.5rem; }
+  .planet, .planet:nth-child(even) { flex-direction: column; gap: 1.5rem; text-align: center; }
+  .planet:nth-child(even) .info { text-align: center; }
+  .planet:nth-child(even) .details { flex-direction: row; }
+  .size-box { flex: 1 1 210px; max-width: 260px; margin: 0 auto; }
+  .planet figure { flex: none; width: 100%; }
+  .planet img { max-width: 280px; }
+}
+@media (prefers-reduced-motion: reduce) { .planet img { transition: none; } }
+
+/* ---------- Long-form text (used once a planet has its information) ---------- */
+.planet.has-text { align-items: flex-start; }
+.planet.has-text figure { position: sticky; top: 2rem; align-self: flex-start; }
+.topics { margin-top: 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.6rem 2rem; text-align: left; }
+.topic { padding-left: 1rem; border-left: 2px solid transparent; border-image: linear-gradient(180deg, #4df3ff, #b57cff) 1; }
+.topic h3 { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: #4df3ff; text-shadow: 0 0 10px rgba(77, 243, 255, 0.5); margin-bottom: 0.5rem; }
+.topic p { font-family: system-ui, "Segoe UI", sans-serif; font-size: 0.95rem; line-height: 1.7; opacity: 0.85; }
+.topic abbr { text-decoration: underline dotted; cursor: help; }
+.source { margin-top: 1.6rem; font-family: system-ui, "Segoe UI", sans-serif; font-size: 0.8rem; opacity: 0.6; text-align: left; }
+.source a { color: #dfe3ec; }
+@media (max-width: 800px) {
+  .planet.has-text figure { position: static; }
+  .topics { grid-template-columns: 1fr; }
+}
+
+/* clickable planets in the orbit diagram, and room for the sticky menu when jumping to a section */
+.orbits a { cursor: pointer; }
+.orbits a:hover image, .orbits a:focus-visible image { filter: brightness(1.3) drop-shadow(0 0 6px rgba(255, 255, 255, 0.8)); }
+.orbits a:focus-visible { outline: none; }
+.planet { scroll-margin-top: 4.5rem; }
